@@ -34,8 +34,8 @@ lake build +Statements.FreyMazurRationalsProved
 
 [`VERIFICATION.md`](../VERIFICATION.md#the-further-theorems) says what was checked.
 
-[`formal-conjectures/`](formal-conjectures/) has bridges from some of these statements to statements of Formal
-Conjectures.
+[`formal-conjectures/`](formal-conjectures/) has bridges from some of these statements, and from two of the 41
+published statements, to statements of Formal Conjectures.
 
 Two of the further theorems have no file here: the conditional forms of the two theorems on Artin L-functions
 (`ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH` and `…regularizedArtinHolomorphy`), whose hypotheses need

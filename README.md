@@ -26,7 +26,9 @@ development is a code such as `w911996` or `P.M00010`; those archives are kept u
   Mathlib alone, each with a challenge file and a proof of the challenge from the source
   ([`further/`](further/); see [Further theorems in the source](#further-theorems-in-the-source)). Some of them
   imply statements of [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), among them
-  Büchi's problem and a negative answer to the Erdős–Ulam problem;
+  Büchi's problem and a negative answer to the Erdős–Ulam problem, and so do two of the 41 statements
+  (`AbcInequalityRationals` implies the abc conjecture and `ExtendedRiemannHypothesis` the Extended Riemann
+  Hypothesis, as Formal Conjectures states them);
   [`further/formal-conjectures/`](further/formal-conjectures/) has Lean files that prove these implications;
 * an interactive explorer lets you start from any of the 41 statements and browse everything its proof depends
   on: <https://math.mit.edu/~drew/alpoge-anon-claude/explorer/> (its files are in [`explorer/`](explorer/)).
@@ -40,7 +42,7 @@ all checks pass (see [Verification](#verification)).
 | --- | --- |
 | [`projects/`](projects/) | the 15 Lake projects (the release's own project structure, one build each) |
 | [`statements/`](statements/) | the 41 statements as published on 7 December 2026, unchanged |
-| [`further/`](further/) | standalone statements, challenges and bridges for 60 further theorems that the source proves, and bridges from some of them to Formal Conjectures statements (written for this edition; see [Further theorems in the source](#further-theorems-in-the-source)) |
+| [`further/`](further/) | standalone statements, challenges and bridges for 60 further theorems that the source proves, and bridges from some of them and from two of the 41 statements to Formal Conjectures statements (written for this edition; see [Further theorems in the source](#further-theorems-in-the-source)) |
 | [`original/`](original/) | the 14 archives as released, with their SHA-256 sums |
 | [`edits/`](edits/EDITS.md) | what was edited and why, the edited files as they were before the final renaming, and the whole change as a patch |
 | [`VERIFICATION.md`](VERIFICATION.md) | how every project was built and checked, and the results |
